@@ -1,0 +1,26 @@
+{
+  "name": "PSP USB HID (pspsdk) claude",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  // Must match where the Dev Containers CLI bind-mounts the local folder
+  // (/workspaces/<folder-name>). Using /workspace here opened an empty
+  // directory instead of the project, because the image only contains an
+  // empty /workspace from WORKDIR.
+  "workspaceFolder": "/workspaces/psp-example-usb-hid-keyboard-mouse",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.profiles.linux": {
+          "bash": { "path": "/bin/bash", "args": ["-l"] }
+        }
+      },
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.makefile-tools"
+      ]
+    }
+  }
+}
