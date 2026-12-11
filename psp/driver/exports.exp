@@ -1,0 +1,22 @@
+# Exports of usbhid_driver.prx
+#
+# The USBHid library is exported with attribute 0x4001 so that user-mode
+# code (the EBOOT) can call it through syscalls. The app links against the
+# stubs that `psp-build-exports -s` generates from this file.
+
+PSP_BEGIN_EXPORTS
+
+PSP_EXPORT_START(syslib, 0, 0x8000)
+PSP_EXPORT_FUNC_HASH(module_start)
+PSP_EXPORT_FUNC_HASH(module_stop)
+PSP_EXPORT_VAR_HASH(module_info)
+PSP_EXPORT_END
+
+PSP_EXPORT_START(USBHid, 0, 0x4001)
+PSP_EXPORT_FUNC(usbHidType)
+PSP_EXPORT_FUNC(usbHidGetKeyCount)
+PSP_EXPORT_FUNC(usbHidMouse)
+PSP_EXPORT_FUNC(usbHidGetEvents)
+PSP_EXPORT_END
+
+PSP_END_EXPORTS
